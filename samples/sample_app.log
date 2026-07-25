@@ -1,0 +1,40 @@
+2026-07-24T10:00:00Z ERROR c.z.h.HikariPool - HikariPool-1 - Connection is not available, request timed out after 30001ms
+2026-07-24T10:00:03Z INFO  RequestLog - GET /api/products 200 in 41ms
+2026-07-24T10:00:06Z INFO  RequestLog - GET /api/products 200 in 42ms
+2026-07-24T10:00:09Z INFO  RequestLog - GET /api/products 200 in 43ms
+2026-07-24T10:00:12Z INFO  RequestLog - GET /api/products 200 in 44ms
+2026-07-24T10:00:15Z INFO  RequestLog - GET /api/products 200 in 45ms
+2026-07-24T10:00:18Z INFO  RequestLog - GET /api/products 200 in 46ms
+2026-07-24T10:00:21Z ERROR c.z.h.HikariPool - HikariPool-1 - Connection is not available, request timed out after 30001ms
+2026-07-24T10:00:24Z INFO  RequestLog - GET /api/products 200 in 48ms
+2026-07-24T10:00:27Z INFO  RequestLog - GET /api/products 200 in 49ms
+2026-07-24T10:00:30Z INFO  RequestLog - GET /api/products 200 in 50ms
+2026-07-24T10:00:33Z WARN  [gc] Full GC (Allocation Failure) 3891M->3702M(4096M), 2.412 secs
+2026-07-24T10:00:36Z INFO  RequestLog - GET /api/products 200 in 52ms
+2026-07-24T10:00:39Z ERROR o.a.c.c.C - java.net.SocketTimeoutException: Read timed out on /api/checkout/13
+2026-07-24T10:00:42Z ERROR c.z.h.HikariPool - HikariPool-1 - Connection is not available, request timed out after 30001ms
+2026-07-24T10:00:45Z INFO  RequestLog - GET /api/products 200 in 55ms
+2026-07-24T10:00:48Z INFO  RequestLog - GET /api/products 200 in 56ms
+2026-07-24T10:00:51Z ERROR AuthFilter - 401 Unauthorized: token expired for session 17a3f
+2026-07-24T10:00:54Z INFO  RequestLog - GET /api/products 200 in 58ms
+2026-07-24T10:00:57Z INFO  RequestLog - GET /api/products 200 in 59ms
+2026-07-24T10:01:00Z INFO  RequestLog - GET /api/products 200 in 60ms
+2026-07-24T10:01:03Z ERROR c.z.h.HikariPool - HikariPool-1 - Connection is not available, request timed out after 30001ms
+2026-07-24T10:01:06Z WARN  [gc] Full GC (Allocation Failure) 3891M->3702M(4096M), 2.412 secs
+2026-07-24T10:01:09Z INFO  RequestLog - GET /api/products 200 in 63ms
+2026-07-24T10:01:12Z INFO  RequestLog - GET /api/products 200 in 64ms
+2026-07-24T10:01:15Z INFO  RequestLog - GET /api/products 200 in 65ms
+2026-07-24T10:01:18Z ERROR o.a.c.c.C - java.net.SocketTimeoutException: Read timed out on /api/checkout/26
+2026-07-24T10:01:21Z INFO  RequestLog - GET /api/products 200 in 67ms
+2026-07-24T10:01:24Z ERROR c.z.h.HikariPool - HikariPool-1 - Connection is not available, request timed out after 30001ms
+2026-07-24T10:01:27Z INFO  RequestLog - GET /api/products 200 in 69ms
+2026-07-24T10:01:30Z INFO  RequestLog - GET /api/products 200 in 70ms
+2026-07-24T10:01:33Z INFO  RequestLog - GET /api/products 200 in 71ms
+2026-07-24T10:01:36Z INFO  RequestLog - GET /api/products 200 in 72ms
+2026-07-24T10:01:39Z WARN  [gc] Full GC (Allocation Failure) 3891M->3702M(4096M), 2.412 secs
+2026-07-24T10:01:42Z ERROR AuthFilter - 401 Unauthorized: token expired for session 34a3f
+2026-07-24T10:01:45Z ERROR c.z.h.HikariPool - HikariPool-1 - Connection is not available, request timed out after 30001ms
+2026-07-24T10:01:48Z INFO  RequestLog - GET /api/products 200 in 76ms
+2026-07-24T10:01:51Z INFO  RequestLog - GET /api/products 200 in 77ms
+2026-07-24T10:01:54Z INFO  RequestLog - GET /api/products 200 in 78ms
+2026-07-24T10:01:57Z ERROR o.a.c.c.C - java.net.SocketTimeoutException: Read timed out on /api/checkout/39

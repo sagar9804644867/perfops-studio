@@ -1,0 +1,67 @@
+# Built-in MCP server catalogue. Users add their own from the MCP Hub page,
+# which writes to workspace/mcp_servers.user.yaml (never committed).
+#
+# transport: stdio  -> command + args, runs locally
+# transport: http   -> url, remote server
+servers:
+  - name: playwright
+    transport: stdio
+    command: npx
+    args: ["-y", "@playwright/mcp@latest"]
+    category: recording
+    description: Drives a real browser and captures traffic — the front of the pipeline.
+    docs: https://github.com/microsoft/playwright-mcp
+    enabled: false
+
+  - name: filesystem
+    transport: stdio
+    command: npx
+    args: ["-y", "@modelcontextprotocol/server-filesystem", "./workspace"]
+    category: utility
+    description: Lets an agent read and write test artefacts in the workspace folder.
+    docs: https://github.com/modelcontextprotocol/servers
+    enabled: false
+
+  - name: git
+    transport: stdio
+    command: uvx
+    args: ["mcp-server-git", "--repository", "."]
+    category: devops
+    description: Repository history and diffs — useful for correlating a regression with a commit.
+    docs: https://github.com/modelcontextprotocol/servers
+    enabled: false
+
+  - name: github
+    transport: http
+    url: https://api.githubcopilot.com/mcp/
+    category: devops
+    description: Issues, pull requests and Actions runs.
+    docs: https://github.com/github/github-mcp-server
+    enabled: false
+
+  - name: kubernetes
+    transport: stdio
+    command: npx
+    args: ["-y", "mcp-server-kubernetes"]
+    category: devops
+    description: Pod, deployment and event inspection during a load test.
+    docs: https://github.com/Flux159/mcp-server-kubernetes
+    enabled: false
+
+  - name: grafana
+    transport: stdio
+    command: uvx
+    args: ["mcp-grafana"]
+    category: monitoring
+    description: Dashboards, Prometheus queries and alert state.
+    docs: https://github.com/grafana/mcp-grafana
+    enabled: false
+
+  - name: perfops-jmeter
+    transport: stdio
+    command: python
+    args: ["-m", "cli.perfctl", "mcp"]
+    category: performance
+    description: This suite's own tools exposed over MCP — analyse, gate, compare, generate.
+    docs: See docs/MCP.md
+    enabled: false

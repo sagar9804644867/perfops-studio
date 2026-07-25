@@ -1,0 +1,63 @@
+# PerfOps Studio — default settings. Override anything via .env or st.secrets.
+app:
+  name: PerfOps Studio
+  tagline: AI + rule-based performance engineering and DevOps suite
+  version: "1.0.0"
+
+engine:
+  default_mode: auto          # auto | ai | rule
+  provider_priority: [anthropic, openai, azure_openai, google, groq, ollama]
+  max_tokens: 4000
+  temperature: 0.2
+
+sla_profiles:
+  web_api_default:
+    p90_ms: 2000
+    p95_ms: 3000
+    p99_ms: 5000
+    avg_ms: 1500
+    error_rate_pct: 1.0
+    min_throughput_tps: 0
+
+  strict_api:
+    p90_ms: 300
+    p95_ms: 500
+    p99_ms: 1000
+    avg_ms: 200
+    error_rate_pct: 0.1
+    min_throughput_tps: 0
+
+  browser_page_load:
+    p90_ms: 3000
+    p95_ms: 4000
+    p99_ms: 8000
+    avg_ms: 2500
+    error_rate_pct: 2.0
+    min_throughput_tps: 0
+
+  batch_backend:
+    p90_ms: 10000
+    p95_ms: 15000
+    p99_ms: 30000
+    avg_ms: 8000
+    error_rate_pct: 0.5
+    min_throughput_tps: 0
+
+  mobile_api:
+    p90_ms: 1000
+    p95_ms: 1500
+    p99_ms: 3000
+    avg_ms: 800
+    error_rate_pct: 0.5
+    min_throughput_tps: 0
+
+execution:
+  jmeter_version: "5.6.3"
+  jvm_args: "-Xms512m -Xmx2g"
+  default_think_time_ms: 1000
+  run_timeout_s: 14400
+
+reporting:
+  default_format: html
+  include_charts: true
+  max_transactions_in_report: 60

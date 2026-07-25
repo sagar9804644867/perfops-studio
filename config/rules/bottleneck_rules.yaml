@@ -1,0 +1,116 @@
+# Deterministic performance findings. Variables come from Analysis.rule_context().
+# Add your own rules here — no code change needed.
+rules:
+  - id: error_rate_breach
+    when: "error_rate > sla_error_rate"
+    severity: critical
+    title: "Error rate exceeds SLA"
+    message: "Error rate is {error_rate:.2f}% against an SLA of {sla_error_rate:.2f}%. Latency numbers are unreliable while requests are failing."
+    remediation:
+      - "Group failures by response code and message before anything else."
+      - "Separate functional errors (4xx, assertion failures) from capacity errors (5xx, timeouts)."
+      - "A spike in 401/403 usually means a correlation bug, not a server problem."
+
+  - id: p95_breach
+    when: "p95 > sla_p95"
+    severity: high
+    title: "p95 response time breached"
+    message: "p95 is {p95:.0f} ms against an SLA of {sla_p95:.0f} ms."
+    remediation:
+      - "Rank transactions by p95 and fix the top contributor first."
+      - "Split client, network and server time before assuming the application is slow."
+
+  - id: p99_breach
+    when: "p99 > sla_p99"
+    severity: high
+    title: "p99 response time breached"
+    message: "p99 is {p99:.0f} ms against an SLA of {sla_p99:.0f} ms."
+    remediation:
+      - "Tail latency usually points at GC pauses, lock contention or cold caches."
+      - "Correlate the slowest 1% with server-side events at the same timestamps."
+
+  - id: p90_breach
+    when: "p90 > sla_p90 and p95 <= sla_p95"
+    severity: medium
+    title: "p90 breached while p95 holds"
+    message: "p90 is {p90:.0f} ms against {sla_p90:.0f} ms — the bulk of users are slow, not just the tail."
+    remediation:
+      - "This is a systemic slowdown rather than an outlier problem."
+
+  - id: heavy_tail
+    when: "p99_p50_ratio > 5"
+    severity: high
+    title: "Heavy tail latency"
+    message: "p99 is {p99_p50_ratio:.1f}x the median — a small share of requests behaves very differently."
+    remediation:
+      - "Check GC logs, connection pool waits and cache misses at the spike timestamps."
+      - "Look for a slow dependency that only some requests touch."
+
+  - id: extreme_outlier
+    when: "max_avg_ratio > 20"
+    severity: medium
+    title: "Extreme outliers present"
+    message: "The slowest sample is {max_avg_ratio:.0f}x the average ({max:.0f} ms vs {avg:.0f} ms)."
+    remediation:
+      - "Confirm these are real requests, not connection or DNS timeouts."
+      - "One stuck thread can distort the whole percentile picture."
+
+  - id: high_variance
+    when: "stddev > avg"
+    severity: medium
+    title: "Response times are highly inconsistent"
+    message: "Standard deviation ({stddev:.0f} ms) exceeds the mean ({avg:.0f} ms)."
+    remediation:
+      - "Inconsistency at steady load points to contention or an unstable dependency."
+      - "Check whether variance grows with concurrency — that indicates queueing."
+
+  - id: throughput_floor
+    when: "sla_throughput > 0 and throughput < sla_throughput"
+    severity: high
+    title: "Throughput below required floor"
+    message: "Achieved {throughput:.2f} TPS against a required {sla_throughput:.2f} TPS."
+    remediation:
+      - "Confirm the injector was not itself the limit (CPU, ports, bandwidth)."
+      - "Flat throughput with rising latency is the signature of a saturated pool."
+
+  - id: low_apdex
+    when: "apdex < 0.7"
+    severity: high
+    title: "Poor user satisfaction score"
+    message: "Apdex is {apdex:.3f} — most users would perceive this as slow."
+    remediation:
+      - "Apdex below 0.7 is generally considered unacceptable for interactive systems."
+
+  - id: multiple_failing_transactions
+    when: "failing_txns > 2"
+    severity: high
+    title: "Several transactions failing together"
+    message: "{failing_txns:.0f} transactions breached their thresholds — this looks systemic rather than local."
+    remediation:
+      - "Look for a shared dependency: database, auth service, cache or gateway."
+
+  - id: thin_sample
+    when: "samples < 100"
+    severity: medium
+    title: "Sample size too small to trust"
+    message: "Only {samples:.0f} samples were collected — percentiles are statistically weak."
+    remediation:
+      - "Run longer or with more users before drawing conclusions."
+      - "p99 needs at least a few thousand samples to mean anything."
+
+  - id: short_run
+    when: "duration < 120"
+    severity: low
+    title: "Run too short for steady state"
+    message: "The run lasted {duration:.0f}s — likely all ramp-up and no steady state."
+    remediation:
+      - "Hold target load for at least 10 minutes before measuring."
+      - "JIT warm-up and cache filling distort the first few minutes."
+
+  - id: single_user
+    when: "peak_users <= 1"
+    severity: info
+    title: "Single-user run"
+    message: "Peak concurrency was {peak_users:.0f}. This is a baseline measurement, not a load test."
+    remediation:
+      - "Useful as a latency floor to compare loaded runs against."

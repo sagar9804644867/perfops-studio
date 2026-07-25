@@ -1,0 +1,26 @@
+# Findings for the DevOps side: pipeline and infrastructure signals.
+rules:
+  - id: no_baseline
+    when: "has_baseline == 0"
+    severity: medium
+    title: "No baseline for regression detection"
+    message: "This pipeline gates on absolute thresholds only."
+    remediation:
+      - "Absolute thresholds are not portable across runner sizes."
+      - "Store a baseline JTL per environment and gate on percentage change."
+
+  - id: gate_too_loose
+    when: "regression_threshold > 25"
+    severity: medium
+    title: "Regression threshold is very permissive"
+    message: "A {regression_threshold:.0f}% threshold will let real regressions through."
+    remediation:
+      - "10-15% is a common starting point for stable environments."
+
+  - id: no_apm
+    when: "apm_connected == 0"
+    severity: low
+    title: "No server-side observability connected"
+    message: "Client-side timings alone cannot separate app, database and infrastructure time."
+    remediation:
+      - "Connect any APM, or Prometheus if you have no commercial tool."
